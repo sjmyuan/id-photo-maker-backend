@@ -1,6 +1,6 @@
 node_modules/
 dist/
-*.onnx
+models/
 .env
 .env.local
 PLAN.md

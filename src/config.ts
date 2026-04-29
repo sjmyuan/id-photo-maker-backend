@@ -23,11 +23,11 @@ export const config = {
   models: {
     u2netPath: resolveModelPath(
       'MODEL_U2NET_PATH',
-      '../id-photo-maker/public/u2net.onnx',
+      './models/u2net.onnx',
     ),
     faceDetectionPath: resolveModelPath(
       'MODEL_FACE_DETECTION_PATH',
-      '../id-photo-maker/public/face-detection-models/model.json',
+      './models/face-detection-models/model.json',
     ),
   },
 } as const
