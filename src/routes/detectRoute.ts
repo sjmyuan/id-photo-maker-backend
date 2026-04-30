@@ -48,7 +48,7 @@ export function createDetectRouter(faceDetectionModel: FaceDetectionModel): Rout
           imageWidth:  result.imageWidth,
           imageHeight: result.imageHeight,
           face:        result.face,
-          ...(result.warnings && result.warnings.length > 0 ? { warnings: result.warnings } : {}),
+          warnings:    result.warnings ?? [],
         })
       } catch (err) {
         next(err)

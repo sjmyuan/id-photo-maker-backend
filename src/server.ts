@@ -14,7 +14,7 @@ export function createApp(models: Models): Express {
     res.json({ status: 'ok' })
   })
 
-  app.use('/api', createDetectRouter(models.faceDetection))
+  app.use('/api', createDetectRouter(models.faceDetection))  // pre-flight: validate face presence before heavy /process call
   app.use('/api', createProcessRouter(models))
 
   return app

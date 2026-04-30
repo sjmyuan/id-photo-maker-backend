@@ -6,6 +6,10 @@ import { loadFaceDetectionModel } from './services/faceDetectionService.js'
 async function main(): Promise<void> {
   console.log('Loading AI models...')
 
+  if (config.corsOrigin === '*') {
+    console.warn('WARNING: CORS_ORIGIN is not set — all origins are allowed. Set CORS_ORIGIN in .env before deploying to production.')
+  }
+
   const [u2net, faceDetection] = await Promise.all([
     loadU2NetModel(config.models.u2netPath),
     loadFaceDetectionModel(config.models.faceDetectionPath),

@@ -133,6 +133,11 @@ export function createProcessRouter(models: Models): Router {
         success: false,
         errors: [{ type: 'validation', message: `File too large. Maximum allowed size is ${Math.round(config.maxUploadSizeBytes / (1024 * 1024))} MB.` }],
       })
+    } else if (err.message.startsWith('Invalid file type')) {
+      res.status(415).json({
+        success: false,
+        errors: [{ type: 'validation', message: err.message }],
+      })
     } else {
       res.status(400).json({
         success: false,
